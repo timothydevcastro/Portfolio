@@ -1,4 +1,4 @@
-@font-face{font-family:Anton;src:url(../anton.ttf)}
+@font-face{font-family:Anton;src:url(../anton.woff2)}
 *{box-sizing:border-box}
 body{
   --lime:#bdff18;--rule:#ffffff30;

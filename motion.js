@@ -5,7 +5,36 @@ const clamp=x=>Math.min(1,Math.max(0,x))
 const canvas=$('#portrait'), pen=canvas.getContext('2d')
 const FRAMES=45, FPS=30
 const load=src=>{const i=new Image();i.fetchPriority='high';i.src=src;return i}
-const front=load('turn/front.webp')
+// Phones get smaller moving frames. The still they settle on is always full size.
+const frameFolder=matchMedia('(max-width:760px)').matches?'turn/small/':'turn/'
+let settledStill
+const front=()=>settledStill||=load('turn/front.webp')
+// The other screens load once the turn ends, so they cannot make it stutter.
+const loaded=new WeakSet(),waiting=new Map()
+function loadScreen(frame){
+ if(!frame.dataset.src)return
+ frame.addEventListener('load',()=>{
+  loaded.add(frame)
+  for(const message of waiting.get(frame)||[])frame.contentWindow.postMessage(message,'*')
+  waiting.delete(frame)
+ },{once:true})
+ frame.src=frame.dataset.src
+ delete frame.dataset.src
+}
+function loadEye(){
+ const eye=$('#macro')
+ if(eye.dataset.src){eye.src=eye.dataset.src;delete eye.dataset.src}
+}
+function loadRest(){
+ loadEye()
+ document.querySelectorAll('iframe').forEach(loadScreen)
+}
+// A message to a screen that is still loading waits until it can be heard.
+function tell(frame,message){
+ loadScreen(frame)
+ if(loaded.has(frame))frame.contentWindow.postMessage(message,'*')
+ else waiting.set(frame,[...waiting.get(frame)||[],message])
+}
 const loader=$('#introLoad')
 function dismissLoader(){
  if(loader.hidden)return
@@ -19,31 +48,38 @@ if(!loader.hidden){
  $('#skipIntro').onclick=()=>finish()
 }
 const frames=[]
-// Keep the portrait from crowding out the other screens on a cold load.
 let sequence
+let buffered=0 // frames in a row, from the first, that are ready to draw
 function preloadTurn(){
  if(sequence)return sequence
- let next=0,decoded=0
+ let next=0
+ const settled=[],began=performance.now()
+ let enough
+ const canPlay=new Promise(resolve=>enough=resolve)
  async function worker(){
   while(next<FRAMES){
-   const i=next++,src='turn/'+String(i+1).padStart(2,'0')+'.webp'
-   frames[i]=load(src)
-   try{await frames[i].decode()}catch{
-    frames[i]=load(src+'?retry=1')
-    try{await frames[i].decode()}catch{frames[i]=null}
+   const i=next++,src=frameFolder+String(i+1).padStart(2,'0')+'.webp'
+   let image=load(src)
+   try{await image.decode()}catch{
+    image=load(src+'?retry=1')
+    try{await image.decode()}catch{image=null}
    }
-   const fraction=++decoded/FRAMES
+   // A lost still should cost one frame, not the entire animation.
+   frames[i]=image
+   settled[i]=true
+   while(settled[buffered])buffered++
+   // Start once the rest should arrive before the turn needs it.
+   const left=(performance.now()-began)/buffered*(FRAMES-buffered)
+   if(buffered===FRAMES||(buffered>=12&&left<FRAMES/FPS*800))enough()
+   if(buffered===FRAMES)loadEye()
+   const fraction=buffered/FRAMES
    loader.style.setProperty('--loaded',fraction)
    $('#loadCount').textContent=Math.round(fraction*100)+'%'
    $('#loadCount').setAttribute('aria-valuenow',Math.round(fraction*100))
   }
  }
- sequence=Promise.all(Array.from({length:4},worker)).then(()=>{
-  // A lost still should cost one frame, not the entire animation.
-  const first=frames.find(Boolean)
-  if(!first)throw Error('Portrait unavailable')
-  for(let i=0;i<FRAMES;i++)if(!frames[i])frames[i]=frames[i-1]||first
- })
+ for(let i=0;i<12;i++)worker()
+ sequence=canPlay.then(()=>{if(!frames.some(Boolean))throw Error('Portrait unavailable')})
  return sequence
 }
 let turning=false, run=0
@@ -53,11 +89,12 @@ function draw(image){
 }
 function finish(){
  dismissLoader()
+ loadRest()
  const current=++run
  // Draw only once the still is ready. The last drawn frame stays up until then.
- front.decode().then(()=>{
+ front().decode().then(()=>{
   if(current!==run)return
-  draw(front)
+  draw(front())
   actor.classList.add('shown','ready')
  }).catch(()=>{}).then(()=>{
   if(current!==run)return
@@ -70,14 +107,13 @@ function turn(delay=0){
  turning=true
  actor.classList.remove('ready')
  const current=++run
- let playing=false
  const replay=actor.classList.contains('shown')
- const timeout=setTimeout(()=>{if(current===run&&!playing)finish()},30000)
+ // Frames can still be arriving during the turn, so this covers all of it.
+ setTimeout(()=>{if(current===run)finish()},30000)
  preloadTurn().then(async()=>{
   if(current!==run)return
-  clearTimeout(timeout)
-  playing=true
-  draw(frames[0])
+  front()
+  draw(frames.find(Boolean))
   actor.classList.add('shown')
   if(!loader.hidden){
    loader.classList.add('unseal')
@@ -91,9 +127,11 @@ function turn(delay=0){
    if(current!==run)return
    if(previous!==undefined&&!document.hidden)elapsed+=Math.min(now-previous,65)
    previous=now
+   // On a slow connection, hold the last frame until the next one is ready.
+   if(buffered<FRAMES)elapsed=Math.min(elapsed,(buffered-1)*1000/FPS)
    const i=Math.floor(elapsed*FPS/1000)
    if(i>=FRAMES)return finish()
-   if(i>lastDrawn){draw(frames[i]);lastDrawn=i}
+   if(i>lastDrawn){if(frames[i])draw(frames[i]);lastDrawn=i}
    requestAnimationFrame(step)
   })
  }).catch(()=>{if(current===run)finish()})
@@ -121,7 +159,7 @@ function setWork(open){
  landing.inert=open
  if(open){
   gallery.focus({preventScroll:true})
-  gallery.contentWindow.postMessage('arrive','*')
+  tell(gallery,'arrive')
  }
  else gallery.blur()
  highlightRoute()
@@ -232,7 +270,7 @@ function navigate(destination,push=true,reset=true,animate=true){
  current=route
  highlightRoute()
  document.body.classList.remove('project-open')
- if(['work','about'].includes(before)&&before!==route)screens[before].contentWindow.postMessage('leave','*')
+ if(['work','about'].includes(before)&&before!==route)tell(screens[before],'leave')
  for(const [name,screen] of Object.entries(screens)){
   screen.inert=name!==current
   if(screen.classList.contains('screen')){
@@ -261,8 +299,8 @@ function navigate(destination,push=true,reset=true,animate=true){
  if(route!=='home'){
   next.focus({preventScroll:true})
   const message=projects.includes(project)?project:route==='work'?'work':reset?'start':'resume'
-  next.contentWindow.postMessage(message,'*')
-  if(animate&&!still&&before!==route)next.contentWindow.postMessage({sceneEntry:Math.sign(routes.indexOf(route)-routes.indexOf(before))},'*')
+  tell(next,message)
+  if(animate&&!still&&before!==route)tell(next,{sceneEntry:Math.sign(routes.indexOf(route)-routes.indexOf(before))})
  }else document.activeElement?.blur()
 }
 function fromURL(){
@@ -327,7 +365,6 @@ const initial=location.hash.slice(2)
 if(location.hash.startsWith('#/')&&routes.slice(1).includes(initial.split('/')[0])){
  navigate(initial,false,true,false)
  finish()
- window.addEventListener('load',fromURL,{once:true})
 }else{
  scrollTo({top:0,behavior:'instant'})
  turn()

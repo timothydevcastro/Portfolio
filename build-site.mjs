@@ -5,8 +5,8 @@ import {fileURLToPath} from 'node:url'
 process.chdir(fileURLToPath(new URL('.',import.meta.url)))
 const sharp=createRequire(import.meta.url)('sharp')
 const out=mkdtempSync('./.release-')+'/'
-const files=['index.html','motion.css','motion.js','arrival.js','screen.js','resume.pdf','favicon.svg','anton.ttf','OFL.txt','eye.png','social.jpg']
-for(const dir of ['about','education','experience','gallery','research','skills','turn','skills/logos','experience/logos','research/papers','about/photos']){
+const files=['index.html','motion.css','motion.js','arrival.js','screen.js','resume.pdf','favicon.svg','anton.woff2','OFL.txt','eye.png','social.jpg']
+for(const dir of ['about','education','experience','gallery','research','skills','turn','turn/small','skills/logos','experience/logos','research/papers','about/photos']){
  for(const name of readdirSync(dir))if(/^[\w-]+\.(html|js|css|svg|png|webp|pdf|jpeg)$/.test(name))files.push(dir+'/'+name)
 }
 const gallery=files.filter(f=>f.startsWith('gallery/')).map(f=>readFileSync(f,'utf8')).join('\n')

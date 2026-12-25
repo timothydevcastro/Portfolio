@@ -1,4 +1,4 @@
-@font-face{font-family:Anton;src:url(../anton.ttf)}
+@font-face{font-family:Anton;src:url(../anton.woff2)}
 *{box-sizing:border-box}
 :root{--lime:#bdff18;--paper:#faf6ec;--edge:4vw;color:var(--paper);background:#0b0c0c;font:16px Arial,sans-serif}
 body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 53% 51%,#42423c 0%,#191b19 44%,#090a0a 77%);overflow-x:hidden}

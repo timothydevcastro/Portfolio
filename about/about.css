@@ -1,4 +1,4 @@
-@font-face{font-family:Anton;src:url(../anton.ttf)}
+@font-face{font-family:Anton;src:url(../anton.woff2)}
 *{box-sizing:border-box}
 html{overscroll-behavior-y:contain}
 body{--lime:#bdff18;margin:0;padding-top:max(60px,9svh);background:#101010;color:#faf6ec;font:14px monospace}
