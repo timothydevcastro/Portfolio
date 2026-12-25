@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script>if(self===top) location.replace('../index.html#/about')</script>
+<title>Beyond the Code · Timothy De Castro</title>
+<link rel="stylesheet" href="about.css">
+</head>
+<body>
+<main>
+<div class="wall" aria-label="Personal photo gallery" role="group"></div>
+<section>
+<small>07 / About me</small>
+<h1>Beyond the code<i></i></h1>
+<p>Here are a few moments from campus, my internship, and our research presentations.</p>
+<div class="links">
+<a href="mailto:timothydecastro.dev@gmail.com">Email me ↗</a>
+<a href="https://github.com/timothydevcastro" target="_blank" rel="noopener">GitHub ↗</a>
+<a href="https://www.linkedin.com/in/timothydevcastro/" target="_blank" rel="noopener">LinkedIn ↗</a>
+<a href="../resume.pdf" download="Timothy_De_Castro_Resume.pdf">Download my CV ↓</a>
+</div>
+<div class="actions"><button id="browse">View all photos</button><button id="shuffle">Shuffle ⤨</button></div>
+</section>
+</main>
+<footer><a href="../research/index.html">↑ Research</a><a href="../index.html#home" id="home">Back to top ↑</a></footer>
+<dialog aria-label="Photo viewer">
+<button id="close" aria-label="Close photo">×</button>
+<img alt="">
+<div class="strip"><button id="prev" aria-label="Previous photo">←</button><output></output><button id="next" aria-label="Next photo">→</button></div>
+</dialog>
+<script src="photos.js"></script>
+<script src="../local-cv.js"></script><script src="about.js"></script>
+<script src="../arrival.js"></script><script src="../screen.js" data-route="about"></script>
+</body></html>

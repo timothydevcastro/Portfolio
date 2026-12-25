@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script>
+if(self===top) location.replace('../index.html#/work'+(location.hash?'/'+location.hash.slice(1):''))
+</script>
+<title>Project Gallery · Timothy De Castro</title>
+<link rel="stylesheet" href="gallery.css">
+<div class="nav-space" aria-hidden="true" style="height:max(60px,9svh)"></div>
+<main>
+<div class="intro"><small>02 / Projects</small><h1>Project Gallery</h1></div>
+<div class="modes"><button aria-pressed="true">Gallery</button> / <button aria-pressed="false">Index</button></div>
+<div class="lighting" aria-hidden="true"></div><section aria-label="Projects">
+<button class="project" id="dress-code" aria-haspopup="dialog" aria-label="View DLSU-D Dress Code Detection project">
+<span class="photo gate"><span class="gate-feed"><img src="assets/01-uniform-day-compliant.png" alt="Campus gate camera detecting a compliant uniform"></span><span class="portal-word" aria-hidden="true"><b>DLSU-D</b>DRESS CODE<span>DETECTION</span><em>Student Welfare and<br>Formation Office</em></span></span>
+<span class="copy"><small>SWAFROTECH / Module 01</small>
+<strong>Dress Code Detection</strong>
+</span>
+</button>
+<button class="project portal" id="swafo-portal" aria-haspopup="dialog" aria-label="View DLSU-D Student Welfare and Formation Office (SWAFO) Web Portal project">
+<span class="photo"><span class="mapShot"><img src="assets/07-campus-heatmap.png" alt=""></span><span class="portal-word" aria-hidden="true"><b>DLSU-D</b>SWAFO<span>WEB PORTAL</span><em>Student Welfare and<br>Formation Office</em></span><span class="phoneShot"><img src="assets/05-officer-patrol-live.png" alt=""></span></span>
+<span class="copy"><small>SWAFROTECH / Module 02</small><strong>SWAFO Web Portal</strong></span></button>
+<button class="project plant" id="septiclear" aria-haspopup="dialog">
+<span class="photo"><img src="assets/landing.png" alt="SeptiClear landing page"><span class="plant-word" aria-hidden="true">SeptiClear<span>Septage treatment<br>simulator</span></span></span>
+<span class="copy"><small>SeptiClear</small><strong>Treatment Simulator</strong></span></button>
+<button class="project supply" id="supplysense" aria-haspopup="dialog">
+<span class="photo"><span class="stock-title" aria-hidden="true">Supply<span>Sense</span><em>Inventory &amp;<br>reorder planning</em></span><img src="assets/supplysense/inventory.png" alt="SupplySense inventory dashboard"><img src="assets/supplysense/mobile-inventory.png" alt="Mobile inventory view"></span>
+<span class="copy"><small>Inventory / Reorder planning</small><strong>SupplySense</strong></span></button>
+<button class="project alumni" id="cics-alumni" aria-haspopup="dialog">
+<span class="photo"><span class="alumni-title" aria-hidden="true"><b>DLSU-D</b>CICS<br>Alumni<br>Tracker</span><span class="alumni-site"><img src="assets/cics/01-landing.png" alt="CICS Alumni landing page"></span><span class="alumni-form"><img src="assets/cics/02-form.png" alt="Alumni registration form"></span></span>
+<span class="copy"><small>DLSU-D / Alumni registration</small><strong>CICS Alumni</strong></span></button>
+<button class="project ku" id="kucognition" aria-haspopup="dialog">
+<span class="photo"><span class="ku-word">KuCognition<span>Nail image research</span></span><img src="assets/kucognition/01-start-screen.png" alt="KuCognition start screen"></span>
+<span class="copy"><small>Research / Mobile app</small><strong>KuCognition</strong></span></button>
+<button class="project archive" id="scan-archive-pro" aria-haspopup="dialog">
+<span class="photo"><span class="archive-word">SCAN_<br>ARCHIVE <b>PRO</b><span>Interactive trivia</span></span><img src="assets/scan-archive/02-apple-simulated.png" alt="Scan Archive interface showing a simulated trivia entry"></span>
+<span class="copy"><small>Trivia / Web app</small><strong>SCAN_ARCHIVE PRO</strong></span></button>
+<button class="project duty" id="duty-hours-tracker" aria-haspopup="dialog">
+<span class="photo"><span class="duty-word">Duty Hours<br>Tracker<span>DLSU-D Scholars</span></span><img src="assets/duty-hours/02-calculated.png" alt="Duty log showing three hours completed and 57 remaining"></span>
+<span class="copy"><small>Student tools / Web app</small><strong>Duty Hours Tracker</strong></span></button>
+</section>
+<div class="controls"><button id="prev" aria-label="Previous project">←</button><div><output aria-live="polite"></output><div id="steps"></div></div><button id="next" aria-label="Next project">→</button></div>
+<div class="page-links"><a href="../index.html">↑ Home</a><a href="../experience/index.html">03 / Experience ↓</a></div>
+</main>
+<dialog aria-labelledby="title">
+<div class="sheet">
+<div class="bar"><small>SWAFROTECH / Module 01</small><button id="close" aria-label="Close project" autofocus>Close ×</button></div>
+<div class="features"><div class="story"><h2 id="title">Dress Code Detection</h2>
+<p></p><h3>Key features</h3>
+<div id="choices" role="group" aria-label="Key features">
+</div>
+</div><figure aria-live="polite"><div class="screen">
+<video hidden controls playsinline muted loop aria-label="Feature demonstration"></video>
+<a target="_blank" rel="noopener" aria-label="Open full screenshot in a new tab"><img alt=""></a>
+</div><figcaption></figcaption><div class="results" id="results" hidden></div></figure>
+</div>
+<footer>Python · YOLOv11s · PyTorch · OpenCV · Flask</footer>
+</div></dialog>
+<script src="../arrival.js"></script><script src="gallery.js"></script>
+</html>
