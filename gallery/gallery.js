@@ -2,8 +2,9 @@ const projects=[
  {
   intro:'The gate camera helps officers check student outfits against the campus dress code. An officer makes the final call.',
   tech:'Python · YOLOv11s · PyTorch · OpenCV · Flask',
+  results:[['88.9%','detection score (mAP@50) on unseen photos'],['89,763','images used to train, tune and test it'],['14','types of clothing and footwear it can spot']],
   features:[
-   ['Spot uniform items','01-uniform-day-compliant.png','The camera draws boxes around the uniform shirt and trousers so the officer can see exactly what it picked up.'],
+   ['Spot uniform items','01b-uniform-detection.png','The camera draws boxes around the uniform shirt and trousers so the officer can see exactly what it picked up.'],
    ['Check today’s rules','03-wash-day-compliant.png','On Wednesdays, Fridays and Saturdays, students can wear their own clothes. The monitor switches rules automatically and shows that this short-sleeved shirt is allowed.'],
    ['Review a flag','02-wash-day-noncompliant.png','Here the monitor flags a sleeveless top and shorts. The officer can check the handbook rule before deciding whether to send the case to the portal.']
   ]
@@ -59,12 +60,10 @@ projects.push({
 projects.push({
  intro:'KuCognition is a research app that explores how AI can recognize visible patterns in nail photos. It’s designed for awareness and cannot diagnose a medical condition.',
  tech:'Flutter · FastAPI · EfficientNet-B3 · PyTorch · Firebase',
- preview:'kucognition/01-start-screen.png',
  features:[
-  ['Take or upload a photo','Use the phone camera or choose an existing nail photo.'],
-  ['Check the result','The app shows the closest match and how confident the model is. It can return “Unknown” when the image is unclear or unfamiliar.'],
-  ['Revisit past scans','Open the scan history to review earlier results.'],
-  ['Ask a question','Use the built-in chat or browse the educational pages to learn more about nail health.']
+  ['Take or upload a photo','kucognition/01-start-screen.png','Use the phone camera or choose an existing nail photo. Open the scan history to review earlier results.'],
+  ['Check the result','kucognition/02-result.png','The app shows the closest match and how confident the model is. It can return “Unknown” when the image is unclear or unfamiliar.'],
+  ['Ask a question','kucognition/03-chat.png','Use the built-in chat or browse the educational pages to learn more about nail health.']
  ]
 })
 projects.push({
@@ -91,7 +90,7 @@ function selectFeature(project,index){
  const [label,file,text]=project.features[index]
  choices.querySelectorAll('button').forEach((button,i)=>button.setAttribute('aria-pressed',index===i))
  const movie=file.endsWith('.mp4')
- dialog.classList.toggle('portrait-media',/demo-patrol|officer-record/.test(file))
+ dialog.classList.toggle('portrait-media',/demo-patrol|officer-record|kucognition/.test(file))
  dialog.classList.toggle('pair-media',file==='officer-patrol-walk.png')
  revealMedia()
  video.pause()
@@ -126,23 +125,6 @@ document.querySelectorAll('.project').forEach((card,i)=>{
    return item
   }))
   dialog.classList.remove('portrait-media','pair-media')
-  dialog.classList.toggle('research',Boolean(project.preview))
-  if(project.preview){
-   video.pause()
-   video.hidden=true
-   link.hidden=false
-   link.href='assets/'+project.preview
-   link.firstElementChild.src=link.href
-   link.firstElementChild.alt='KuCognition start screen'
-   $('figcaption').textContent='App start screen'
-   choices.replaceChildren(...project.features.map(([heading,body])=>{
-    const row=document.createElement('div')
-    const title=document.createElement('b')
-    title.textContent=heading
-    row.append(title,body)
-    return row
-   }))
-  }else{
   choices.replaceChildren(...project.features.flatMap(([label,,,role],index)=>{
    const button=document.createElement('button')
    button.textContent=label
@@ -154,7 +136,6 @@ document.querySelectorAll('.project').forEach((card,i)=>{
    return [heading,button]
   }))
   selectFeature(project,0)
-  }
   sourceCard=card
   dialog.showModal()
   parent.postMessage('project-open','*')
