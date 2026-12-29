@@ -59,3 +59,13 @@ dialog button{width:42px;height:42px;border:1px solid;border-radius:50%;font:22p
 
 @media(max-width:1060px){.links{gap:12px;font-size:13px}}
 @media(max-width:480px){.links{display:grid;grid-template-columns:auto auto;gap:14px 22px}}
+
+/* Comfortable touch sizes on phones. */
+@media(max-width:850px),(max-height:650px){
+ .links{row-gap:0;margin-block:8px 0}
+ .links a,.links a:first-child{padding-block:14px}
+ .actions button{min-height:44px}
+ footer a{position:relative}
+ footer a:before{content:'';position:absolute;inset:-15px -8px}
+}
+@media(max-width:480px){.links{row-gap:0}}

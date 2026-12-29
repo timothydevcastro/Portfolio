@@ -98,3 +98,12 @@ html:has(#introLoad:not([hidden])){overflow:hidden}
 #skipIntro{position:absolute;bottom:max(5svh,env(safe-area-inset-bottom));color:#dddcd4;padding:14px;font:14px monospace}
 #skipIntro:hover{color:var(--g)}
 #introLoad.unseal{opacity:0;transition:opacity .35s ease-in-out}
+
+/* Comfortable touch sizes wherever the Menu button shows. */
+@media(max-width:1060px){
+ #menu,.pill{min-height:44px}
+ #menu{padding:0 12px;margin-right:8px}
+ .brand{padding-block:7px}
+ #enter{min-height:44px}
+ dialog button{min-height:44px;padding-inline:12px}
+}

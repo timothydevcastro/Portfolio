@@ -127,3 +127,13 @@ summary img{aspect-ratio:1;object-fit:contain}
 html{scroll-padding-top:max(66px,10svh)}
 footer{display:flex;justify-content:space-between;font:14px monospace;padding-bottom:16px}
 @media(max-width:600px){footer{font-size:12px}}
+.points{list-style:none;margin:.8em 0 0;padding:0;max-width:66ch;color:#bebfb9;line-height:1.45}
+.points li{position:relative;padding-left:18px}
+.points li+li{margin-top:.5em}
+.points li:before{content:'';position:absolute;left:0;top:.62em;width:8px;height:1px;background:var(--lime)}
+.points b{color:#e6e3da}
+/* Larger touch areas on phones without moving the text. */
+@media(max-width:940px){
+ footer a{position:relative}
+ footer a:before{content:'';position:absolute;inset:-15px -8px}
+}

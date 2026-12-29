@@ -58,3 +58,5 @@ footer{border-top:1px solid var(--rule);justify-content:space-between;min-height
 
 @media(max-width:480px){footer span{max-width:55%;text-align:right}}
 @media(max-width:600px){footer span{display:none}}
+
+@media(max-width:940px){article a{padding:14px 0}#read{padding:13px 22px}.controls button{width:44px;height:44px}}

@@ -12,7 +12,7 @@
    if(matchMedia('(prefers-reduced-motion: reduce)').matches)return
    const groups={
     experience:['.work h1','.timeline article','.orgs details'],
-    education:['.heading','.tier figure'],
+    education:['.heading','.certs','.tier figure'],
     skills:['.intro','#categories','#logos button'],
     research:['.intro','.library'],
     about:['main section']
