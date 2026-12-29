@@ -273,3 +273,9 @@ footer{font:13px/1.6 monospace;color:#b9bfb5;border-top:1px solid #fff2;padding-
 @media(min-width:961px){
  dialog:not(.grouped):has(#results:not([hidden])) .screen{height:min(36vw,94svh - 372px)}
 }
+/* Demo and code links beside the tools list. */
+footer{display:flex;flex-wrap:wrap;gap:6px 24px}
+footer a{color:var(--paper);position:relative;border-bottom:1px solid var(--lime)}
+footer a.first{margin-left:auto}
+footer a:before{content:'';position:absolute;inset:-12px -8px}
+@media(max-width:960px){footer{row-gap:18px}footer a.first{margin-left:0}footer:has(a){padding-bottom:10px}}

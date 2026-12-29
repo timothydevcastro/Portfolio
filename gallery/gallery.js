@@ -39,6 +39,7 @@ projects.push({
 projects.push({
  intro:'SupplySense helps small businesses track what’s on the shelf and decide what to buy before supplies run out.',
  tech:'Next.js · React · TypeScript · Tailwind CSS · FastAPI · SQLAlchemy',
+ links:[['Code','https://github.com/timothydevcastro/suppliesense']],
  features:[
   ['See how it works','supplysense/demo.mp4','Follow a café manager from a low-stock alert to a shopping list.'],
   ['Spot low stock','supplysense/attention.png','Select Needs attention to see only the products that are running low or already sold out.'],
@@ -49,7 +50,7 @@ projects.push({
 })
 projects.push({
  title:'CICS Alumni Management System',
- intro:'I built this portal for the College of Information and Computer Sciences at De La Salle University–Dasmariñas. Graduates submit their details for clearance and stay connected with the college. Faculty can search and filter records when they need to find a graduate.',
+ intro:'I built this portal for the College of Information and Computer Studies at De La Salle University–Dasmariñas. Graduates submit their details for clearance and stay connected with the college. Faculty can search and filter records when they need to find a graduate.',
  tech:'Next.js · TypeScript · Google Apps Script · Google Sheets',
  features:[
   ['Start registration','cics/demo.mp4','Select Fill Out Form to go straight from the welcome page to the first step of registration.'],
@@ -69,6 +70,7 @@ projects.push({
 projects.push({
  intro:'Type a topic to get five facts about it, then save your discoveries in a personal trivia archive. This demo uses the app’s built-in simulator with sample facts and an illustrative image.',
  tech:'React · TypeScript · Vite · Tailwind CSS · IndexedDB',
+ links:[['Try it','https://scan-archive.vercel.app/'],['Code','https://github.com/timothydevcastro/SCAN_ARCHIVE']],
  features:[
   ['See it in action','scan-archive/demo-scan.mp4','Watch a typed topic turn into a trivia entry, then find it again in History.'],
   ['Pick a topic','scan-archive/01-idle.png','Enter a word like “apple” or “camera” in the search box. No photo is needed.'],
@@ -79,6 +81,7 @@ projects.push({
 projects.push({
  intro:'Financial Aid Scholars at De La Salle University–Dasmariñas can log each shift, add credit for events and see how many duty hours they still owe. The log stays in their browser.',
  tech:'HTML · CSS · JavaScript · Browser storage',
+ links:[['Try it','https://timothydevcastro.github.io/scholar-duty-tracker/'],['Code','https://github.com/timothydevcastro/scholar-duty-tracker']],
  features:[
   ['Watch a shift add up','duty-hours/demo.mp4','Follow a sample shift from 9 AM to noon. The tracker counts three hours toward a 60-hour requirement.'],
   ['Log a shift','duty-hours/01-overview.png','Set the required hours, choose a date and enter the start and end times. Add any event credits separately.'],
@@ -114,7 +117,16 @@ document.querySelectorAll('.project').forEach((card,i)=>{
   $('.bar small').textContent=card.querySelector('small').dataset.full
   $('#title').textContent=project.title || card.querySelector('strong').textContent
   $('dialog p').textContent=project.intro
-  $('footer').textContent=project.tech
+  $('footer').replaceChildren(project.tech,...(project.links||[]).map(([label,url],index)=>{
+   const a=document.createElement('a')
+   a.textContent=label+' ↗'
+   a.href=url
+   a.target='_blank'
+   a.rel='noopener'
+   a.setAttribute('aria-label',label+' (opens in a new tab)')
+   if(!index)a.className='first'
+   return a
+  }))
   results.hidden=!project.results
   dialog.classList.toggle('grouped',project.features.some(feature=>feature[3]))
   results.replaceChildren(...(project.results||[]).map(([value,label])=>{
